@@ -6,20 +6,26 @@ RFgeneration generates functional interior layouts from a natural-language scene
 
 ## Environment
 
-Create the Conda environment from the project root:
+Create a Python 3.10.0 environment from the project root, then install the
+fully pinned dependencies from `requirements.txt`:
 
 ```bash
-conda env create -f environment.yml
+conda create -n RFgeneration python=3.10.0 pip
 conda activate RFgeneration
+python -m pip install -r requirements.txt
 ```
 
-To update an existing environment:
+To use the notebook, register the environment as a Jupyter kernel:
 
 ```bash
-conda env update -f environment.yml --prune
+python -m ipykernel install --user --name RFgeneration --display-name RFgeneration
 ```
 
-The current configuration uses Python 3.10. Package versions are pinned in `environment.yml`.
+The application directly depends on NumPy, SciPy, Matplotlib, Shapely,
+Requests, the OpenAI Python SDK and python-dotenv. IPykernel is included for
+`demo.ipynb`. All direct dependencies are pinned to versions verified with
+CPython 3.10.0; packages required internally by those libraries are resolved
+by pip.
 
 ## API configuration
 
@@ -67,7 +73,7 @@ The notebook and `run.py` execute the same pipeline:
 ```text
 RFgeneration/
 ├── hidden.env
-├── environment.yml
+├── requirements.txt
 └── Scene_Synthesis/
     ├── demo.ipynb
     ├── run.py
