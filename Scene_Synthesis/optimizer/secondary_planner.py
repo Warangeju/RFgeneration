@@ -163,7 +163,7 @@ def post_chat_with_retry(
                 url,
                 headers=headers,
                 json=payload,
-                timeout=float(os.environ.get("FLAIRGPT_HTTP_TIMEOUT", "180")),
+                timeout=float(os.environ.get("RFGENERATION_HTTP_TIMEOUT", "180")),
             )
         except requests.exceptions.RequestException as exc:
             wait_time = base_wait * (2**attempt)

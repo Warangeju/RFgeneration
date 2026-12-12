@@ -1104,13 +1104,13 @@ bounds = [
 ]
 
 candidates = []
-for run_index in range(int(os.environ.get("FLAIRGPT_PRIMARY_RUNS", "3"))):
+for run_index in range(int(os.environ.get("RFGENERATION_PRIMARY_RUNS", "3"))):
     result = differential_evolution(
         lambda positions: wrapper_func(positions, room),
         bounds=bounds,
         strategy="best1bin",
-        maxiter=int(os.environ.get("FLAIRGPT_DE_MAXITER", "35")),
-        popsize=int(os.environ.get("FLAIRGPT_DE_POPSIZE", "5")),
+        maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
+        popsize=int(os.environ.get("RFGENERATION_DE_POPSIZE", "5")),
         mutation=(0.5, 1.0),
         recombination=0.7,
         polish=False,
@@ -1134,8 +1134,8 @@ x_primary, primary_repair_history, primary_repair_log, primary_repair_images = (
         wrapper_func=wrapper_func,
         num_regions=num_regions,
         max_rounds=20,
-        de_maxiter=int(os.environ.get("FLAIRGPT_DE_MAXITER", "35")),
-        de_popsize=int(os.environ.get("FLAIRGPT_REPAIR_DE_POPSIZE", "5")),
+        de_maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
+        de_popsize=int(os.environ.get("RFGENERATION_REPAIR_DE_POPSIZE", "5")),
         evaluator_module=repair_replanner,
         evaluator_client=client,
         evaluator_model="gpt-4o",
@@ -1178,13 +1178,13 @@ for region_index, region_name in enumerate(list_region_names):
         for bound in ((0.0, room.width), (0.0, room.length), (-np.pi, np.pi))
     ]
     candidates = []
-    for run_index in range(int(os.environ.get("FLAIRGPT_SECONDARY_RUNS", "3"))):
+    for run_index in range(int(os.environ.get("RFGENERATION_SECONDARY_RUNS", "3"))):
         result = differential_evolution(
             lambda positions: float(objective(positions, room)),
             bounds=bounds,
             strategy="best1bin",
-            maxiter=int(os.environ.get("FLAIRGPT_DE_MAXITER", "35")),
-            popsize=int(os.environ.get("FLAIRGPT_DE_POPSIZE", "5")),
+            maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
+            popsize=int(os.environ.get("RFGENERATION_DE_POPSIZE", "5")),
             mutation=(0.5, 1.0),
             recombination=0.7,
             polish=False,
@@ -1212,8 +1212,8 @@ for region_index, region_name in enumerate(list_region_names):
             ),
             num_regions=num_regions,
             max_rounds=20,
-            de_maxiter=int(os.environ.get("FLAIRGPT_DE_MAXITER", "35")),
-            de_popsize=int(os.environ.get("FLAIRGPT_REPAIR_DE_POPSIZE", "5")),
+            de_maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
+            de_popsize=int(os.environ.get("RFGENERATION_REPAIR_DE_POPSIZE", "5")),
             evaluator_module=repair_replanner,
             evaluator_client=client,
             evaluator_model="gpt-4o",
@@ -1255,7 +1255,7 @@ if tertiary_count:
     )
     candidates = []
     rng = np.random.default_rng(42)
-    for _ in range(int(os.environ.get("FLAIRGPT_TERTIARY_STARTS", "8"))):
+    for _ in range(int(os.environ.get("RFGENERATION_TERTIARY_STARTS", "8"))):
         start = np.empty(3 * tertiary_count)
         start[0::3] = rng.uniform(0.0, room.width, tertiary_count)
         start[1::3] = rng.uniform(0.0, room.length, tertiary_count)
@@ -1267,7 +1267,7 @@ if tertiary_count:
             method="SLSQP",
             bounds=bounds,
             options={
-                "maxiter": int(os.environ.get("FLAIRGPT_TERTIARY_MAXITER", "80")),
+                "maxiter": int(os.environ.get("RFGENERATION_TERTIARY_MAXITER", "80")),
                 "ftol": 1e-10,
             },
         )

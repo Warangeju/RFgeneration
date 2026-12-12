@@ -947,13 +947,13 @@ def metric_repair_room(
     import numpy as np
     from scipy.optimize import Bounds, differential_evolution, minimize
 
-    if os.environ.get("FLAIRGPT_METRIC_REPAIR", "1") in {"0", "false", "False"}:
+    if os.environ.get("RFGENERATION_METRIC_REPAIR", "1") in {"0", "false", "False"}:
         return room, metric_tuple(env, room)
 
     scene = env["scene_descriptor"]
     original_metrics = metric_tuple(env, room)
     original_geometry = float(original_metrics["OOR"]) + float(original_metrics["OOB"])
-    geometry_tolerance = float(os.environ.get("FLAIRGPT_METRIC_REPAIR_TOL", "1e-6"))
+    geometry_tolerance = float(os.environ.get("RFGENERATION_METRIC_REPAIR_TOL", "1e-6"))
     if original_geometry <= geometry_tolerance:
         return room, original_metrics
 
@@ -966,10 +966,10 @@ def metric_repair_room(
     if not repaired.moving_objects:
         return repaired, metric_tuple(env, repaired)
 
-    maxiter = int(os.environ.get("FLAIRGPT_METRIC_REPAIR_MAXITER", "45"))
-    maxfev_total = int(os.environ.get("FLAIRGPT_METRIC_REPAIR_MAXFEV", "900"))
+    maxiter = int(os.environ.get("RFGENERATION_METRIC_REPAIR_MAXITER", "45"))
+    maxfev_total = int(os.environ.get("RFGENERATION_METRIC_REPAIR_MAXFEV", "900"))
     rng = np.random.default_rng(
-        int(os.environ.get("FLAIRGPT_METRIC_REPAIR_SEED", "1234"))
+        int(os.environ.get("RFGENERATION_METRIC_REPAIR_SEED", "1234"))
     )
 
     def place_in_bounds(
@@ -1149,7 +1149,7 @@ def metric_repair_room(
         )
         candidates.sort(key=lambda item: item[0])
         del candidates[
-            int(os.environ.get("FLAIRGPT_METRIC_REPAIR_KEEP_CANDIDATES", "80")) :
+            int(os.environ.get("RFGENERATION_METRIC_REPAIR_KEEP_CANDIDATES", "80")) :
         ]
 
     def wall_candidate_positions(obj: Any) -> list[Tuple[float, float, float]]:
@@ -1221,7 +1221,7 @@ def metric_repair_room(
 
     def add_random_wall_candidates() -> None:
         sample_count = int(
-            os.environ.get("FLAIRGPT_METRIC_REPAIR_WALL_SAMPLES", "6000")
+            os.environ.get("RFGENERATION_METRIC_REPAIR_WALL_SAMPLES", "6000")
         )
         if sample_count <= 0:
             return
@@ -1253,7 +1253,7 @@ def metric_repair_room(
         heuristic_wall_start(),
         heuristic_bedroom_start(),
     ]
-    jitter_starts = int(os.environ.get("FLAIRGPT_METRIC_REPAIR_JITTER_STARTS", "2"))
+    jitter_starts = int(os.environ.get("RFGENERATION_METRIC_REPAIR_JITTER_STARTS", "2"))
     base_for_jitter = starts[-1]
     for _ in range(jitter_starts):
         xj = np.asarray(base_for_jitter, dtype=float).copy()
@@ -1320,7 +1320,7 @@ def metric_repair_room(
     geometry = (best_metrics or {"OOR": 1e6, "OOB": 1e6})["OOR"] + (
         best_metrics or {"OOR": 1e6, "OOB": 1e6}
     )["OOB"]
-    de_threshold = float(os.environ.get("FLAIRGPT_METRIC_REPAIR_DE_THRESHOLD", "0.001"))
+    de_threshold = float(os.environ.get("RFGENERATION_METRIC_REPAIR_DE_THRESHOLD", "0.001"))
     if geometry > de_threshold and best_x is not None:
         angles = [
             nearest_cardinal(best_x[3 * idx + 2])
@@ -1328,8 +1328,8 @@ def metric_repair_room(
         ]
         _bounds, bounds_pairs = xy_bounds_for_angles(angles)
         de_bounds = bounds_pairs
-        de_maxiter = int(os.environ.get("FLAIRGPT_METRIC_REPAIR_DE_MAXITER", "45"))
-        de_popsize = int(os.environ.get("FLAIRGPT_METRIC_REPAIR_DE_POPSIZE", "5"))
+        de_maxiter = int(os.environ.get("RFGENERATION_METRIC_REPAIR_DE_MAXITER", "45"))
+        de_popsize = int(os.environ.get("RFGENERATION_METRIC_REPAIR_DE_POPSIZE", "5"))
         print(
             f"[metric_repair] {label}: geometry still high ({geometry:.6f}); running controlled DE fallback",
             flush=True,
@@ -1350,7 +1350,7 @@ def metric_repair_room(
                 mutation=(0.5, 1.0),
                 recombination=0.7,
                 polish=False,
-                seed=int(os.environ.get("FLAIRGPT_METRIC_REPAIR_SEED", "1234")) + 17,
+                seed=int(os.environ.get("RFGENERATION_METRIC_REPAIR_SEED", "1234")) + 17,
                 tol=0.002,
                 atol=0.0,
                 workers=1,
@@ -1382,7 +1382,7 @@ def metric_repair_room(
     exact_best_room = None
     exact_best_metrics = None
     exact_best_rank = None
-    exact_limit = int(os.environ.get("FLAIRGPT_METRIC_REPAIR_EXACT_CANDIDATES", "30"))
+    exact_limit = int(os.environ.get("RFGENERATION_METRIC_REPAIR_EXACT_CANDIDATES", "30"))
     for _score, candidate_x, _fast in candidates[: max(1, exact_limit)]:
         candidate_room = copy.deepcopy(repaired)
         apply_moving_position_vector(candidate_room, candidate_x)

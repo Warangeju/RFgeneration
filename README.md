@@ -10,7 +10,7 @@ Create the Conda environment from the project root:
 
 ```bash
 conda env create -f environment.yml
-conda activate flairgpt
+conda activate RFgeneration
 ```
 
 To update an existing environment:

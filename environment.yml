@@ -1,4 +1,4 @@
-name: flairgpt
+name: RFgeneration
 channels:
   - defaults
 dependencies:
