@@ -1,0 +1,219 @@
+[
+  {
+    "function": "io_next_to",
+    "meaning": "Place two objects directly next to each other or side by side.",
+    "phrases": [
+      "next to",
+      "right beside",
+      "beside",
+      "to the side of",
+      "adjacent to",
+      "side-by-side",
+      "on one side of",
+      "placed beside",
+      "immediately next to"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "side1",
+      "side2"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_next_to\nMeaning: Place two objects directly next to each other or side by side.\nPhrases: next to; right beside; beside; to the side of; adjacent to; side-by-side; on one side of; placed beside; immediately next to\nArguments: object1_index; object2_index; side1; side2"
+  },
+  {
+    "function": "io_away_from",
+    "meaning": "Ensure that two objects are kept apart with at least some minimum distance between them.",
+    "phrases": [
+      "leave some space between",
+      "not too close to",
+      "away from",
+      "enough distance between",
+      "don't crowd",
+      "pull apart",
+      "separate from",
+      "enough space",
+      "kept apart",
+      "stay away from"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "min_dist"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_away_from\nMeaning: Ensure that two objects are kept apart with at least some minimum distance between them.\nPhrases: leave some space between; not too close to; away from; enough distance between; don't crowd; pull apart; separate from; enough space; kept apart; stay away from\nArguments: object1_index; object2_index; min_dist"
+  },
+  {
+    "function": "io_near",
+    "meaning": "Place two objects close to each other within a certain distance, but not necessarily directly adjacent.",
+    "phrases": [
+      "near the object",
+      "within reach of",
+      "in the vicinity of",
+      "not far from",
+      "close to",
+      "at a slight distance",
+      "close together",
+      "near each other",
+      "kept nearby"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "max_dist"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_near\nMeaning: Place two objects close to each other within a certain distance, but not necessarily directly adjacent.\nPhrases: near the object; within reach of; in the vicinity of; not far from; close to; at a slight distance; close together; near each other; kept nearby\nArguments: object1_index; object2_index; max_dist"
+  },
+  {
+    "function": "io_parallel",
+    "meaning": "Orient two objects so that they are parallel to each other.",
+    "phrases": [
+      "parallel to",
+      "aligned with",
+      "keep parallel",
+      "parallel alignment",
+      "running parallel",
+      "aligned side-by-side",
+      "parallel arrangement",
+      "same orientation"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "center_object_info",
+      "max_dist"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_parallel\nMeaning: Orient two objects so that they are parallel to each other.\nPhrases: parallel to; aligned with; keep parallel; parallel alignment; running parallel; aligned side-by-side; parallel arrangement; same orientation\nArguments: object1_index; object2_index; center_object_info; max_dist"
+  },
+  {
+    "function": "io_facing",
+    "meaning": "Orient one object so that it faces another object, optionally with both objects facing each other.",
+    "phrases": [
+      "directly facing",
+      "facing each other",
+      "point towards",
+      "look at",
+      "opposite to",
+      "face one another",
+      "oriented toward",
+      "turned toward",
+      "face something"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "both"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_facing\nMeaning: Orient one object so that it faces another object, optionally with both objects facing each other.\nPhrases: directly facing; facing each other; point towards; look at; opposite to; face one another; oriented toward; turned toward\nArguments: object1_index; object2_index; both"
+  },
+  {
+    "function": "io_infront",
+    "meaning": "Place one object in front of another object at a desired distance.",
+    "phrases": [
+      "in front of",
+      "directly in front",
+      "before the object",
+      "right in front",
+      "placed in front of",
+      "positioned before",
+      "set in front of"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "dist",
+      "parallel"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_infront\nMeaning: Place one object in front of another object at a desired distance.\nPhrases: in front of; directly in front; before the object; right in front; placed in front of; positioned before; set in front of\nArguments: object1_index; object2_index; dist; parallel"
+  },
+  {
+    "function": "io_perp",
+    "meaning": "Orient two objects so that they are perpendicular to each other, optionally around a central object.",
+    "phrases": [
+      "l-shape",
+      "perpendicular to",
+      "90-degree angle",
+      "right angle to",
+      "at a right angle",
+      "orthogonal to",
+      "t-shape",
+      "placed at right angles"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "center_object_index"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_perp\nMeaning: Orient two objects so that they are perpendicular to each other, optionally around a central object.\nPhrases: l-shape; perpendicular to; 90-degree angle; right angle to; at a right angle; orthogonal to; t-shape; placed at right angles\nArguments: object1_index; object2_index; center_object_index"
+  },
+  {
+    "function": "io_surround",
+    "meaning": "Arrange one or more objects around a central object so that they surround it.",
+    "phrases": [
+      "surrounding",
+      "form a circle around",
+      "surround the table",
+      "on all sides of",
+      "around the central object",
+      "grouped around",
+      "placed around",
+      "encircling"
+    ],
+    "args": [
+      "central_object_index",
+      "object_indices"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_surround\nMeaning: Arrange one or more objects around a central object so that they surround it.\nPhrases: surrounding; form a circle around; surround the table; on all sides of; around the central object; grouped around; placed around; encircling\nArguments: central_object_index; object_indices"
+  },
+  {
+    "function": "io_not_facing",
+    "meaning": "Ensure that one object is not facing another object.",
+    "phrases": [
+      "not facing",
+      "should not face",
+      "face away from",
+      "should face away from",
+      "not look at",
+      "back to",
+      "not pointing at",
+      "turned away from",
+      "not oriented toward",
+      "facing away from"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_not_facing\nMeaning: Ensure that one object is not facing another object.\nPhrases: not facing; should not face; face away from; should face away from; not look at; back to; not pointing at; turned away from; not oriented toward; facing away from\nArguments: object1_index; object2_index"
+  },
+  {
+    "function": "io_between",
+    "meaning": "Place one object between two other objects.",
+    "phrases": [
+      "between the two",
+      "sandwiched between",
+      "exactly between",
+      "between the speakers",
+      "middle of the two",
+      "fits between",
+      "placed between",
+      "in between"
+    ],
+    "args": [
+      "object1_index",
+      "object2_index",
+      "object3_index"
+    ],
+    "source": "intermapping",
+    "retrieval_text": "Function: io_between\nMeaning: Place one object between two other objects.\nPhrases: between the two; sandwiched between; exactly between; between the speakers; middle of the two; fits between; placed between; in between\nArguments: object1_index; object2_index; object3_index"
+  }
+]

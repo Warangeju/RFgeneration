@@ -1,0 +1,195 @@
+[
+  {
+    "function": "ind_next_to_wall",
+    "meaning": "Place a specified side of an object directly against a wall.",
+    "phrases": [
+      "against the wall",
+      "against a wall",
+      "flush against the wall",
+      "right against the wall",
+      "touching the wall",
+      "all the way back to the wall",
+      "abut the wall",
+      "flush with the wall",
+      "tightly against the wall",
+      "back against the wall",
+      "headboard against the wall"
+    ],
+    "args": ["object_index", "side"]
+  },
+  {
+    "function": "ind_near_wall",
+    "meaning": "Place a specified side of an object near a wall within a distance threshold, but not necessarily touching it.",
+    "phrases": [
+      "near the wall",
+      "near the perimeter",
+      "close to the wall",
+      "along the boundaries",
+      "in close proximity to the wall",
+      "towards the edges",
+      "following the wall line",
+      "within 0.5m of the wall",
+      "placed near a wall"
+    ],
+    "args": ["object_index", "side", "max_dist"]
+  },
+  {
+    "function": "ind_close_to_fixed_object",
+    "meaning": "Place an object close to a fixed object such as a window, door, or socket.",
+    "phrases": [
+      "next to the socket",
+      "near the entrance",
+      "close to the window",
+      "close to the power source",
+      "beside the door",
+      "by the window",
+      "near the door",
+      "close to the doorway",
+      "next to the window"
+    ],
+    "args": ["object_index", "fixed_object_type", "side", "max_dist"],
+    "fixed_object_type_options": ["window", "door", "socket"]
+  },
+  {
+    "function": "ind_away_from_fixed_object",
+    "meaning": "Place an object away from a fixed object such as a window, door, or socket.",
+    "phrases": [
+      "away from the window",
+      "not in the doorway path",
+      "avoid the entrance",
+      "far from the bathroom door",
+      "away from the door",
+      "keep away from the door",
+      "stay away from the window",
+      "away from the opening"
+    ],
+    "args": ["object_index", "fixed_object_type", "min_dist"],
+    "fixed_object_type_options": ["window", "door", "socket"]
+  },
+  {
+    "function": "ind_accessible",
+    "meaning": "Ensure that an object is accessible from specified sides and that there is enough clearance for movement or use.",
+    "phrases": [
+      "fully open the doors",
+      "walkways on both sides",
+      "walk freely behind",
+      "enough clearance",
+      "unobstructed path",
+      "wheelchair accessible",
+      "operation space",
+      "clearance around it",
+      "easy access from the front",
+      "space to move around"
+    ],
+    "args": ["object_index", "sides", "min_dist"]
+  },
+  {
+    "function": "ind_central",
+    "meaning": "Place an object in the center or middle area of the room.",
+    "phrases": [
+      "exact center of the room",
+      "center point",
+      "dead center",
+      "geometric center",
+      "right in the middle",
+      "heart of the room",
+      "middle of the area",
+      "centrally placed",
+      "in the center of the room"
+    ],
+    "args": ["object_index", "both"]
+  },
+  {
+    "function": "ind_not_block_fixed_object",
+    "meaning": "Ensure that an object does not block a fixed object such as a window, door, or plug.",
+    "phrases": [
+      "not blocking the window",
+      "not hinder the door",
+      "not cover the power outlet",
+      "path unobstructed",
+      "not block the view",
+      "clear space in front of the window",
+      "clear space in front of the door",
+      "do not obstruct the window",
+      "do not block the door"
+    ],
+    "args": ["object_index", "fixed_object_type"],
+    "fixed_object_type_options": ["window", "door", "plug"]
+  },
+  {
+    "function": "ind_under_window",
+    "meaning": "Place an object directly underneath a window, typically below it without blocking it.",
+    "phrases": [
+      "beneath the window",
+      "under the window sill",
+      "directly under the window",
+      "below the window",
+      "vertically below the window",
+      "under the light source",
+      "under the window",
+      "placed below the window"
+    ],
+    "args": ["object_index"]
+  },
+  {
+    "function": "ind_facing_into_room",
+    "meaning": "Orient an object so that it faces toward the center or open area of the room.",
+    "phrases": [
+      "face the room",
+      "aim towards the center",
+      "facing into the room",
+      "angle inwards",
+      "facing the open area",
+      "facing toward the room center",
+      "oriented into the room"
+    ],
+    "args": ["object_index"]
+  },
+  {
+    "function": "ind_in_region",
+    "meaning": "Place an object inside a specified named region or functional zone.",
+    "phrases": [
+      "in the office zone",
+      "within the living area",
+      "in the seating area",
+      "kids play area",
+      "dining region",
+      "zone a",
+      "storage zone",
+      "inside the sleeping zone",
+      "within the target region"
+    ],
+    "args": ["object_index", "region_name", "weight"]
+  },
+  {
+    "function": "ind_not_against_wall",
+    "meaning": "Ensure that an object is not touching or directly against a wall and keeps some distance from it.",
+    "phrases": [
+      "pull out from the wall",
+      "freestanding in the middle",
+      "floating in the room",
+      "not against the wall",
+      "away from the wall",
+      "at least 20cm away",
+      "not touching the wall",
+      "kept off the wall"
+    ],
+    "args": ["object_index", "min_dist"]
+  },
+  {
+    "function": "ind_in_corner",
+    "meaning": "Place an object into a corner, near the intersection of two walls.",
+    "phrases": [
+      "into the corner",
+      "corner of the room",
+      "intersection of two walls",
+      "tucked in the corner",
+      "meant for the corner",
+      "corner placement",
+      "in the corner",
+      "placed in a corner",
+      "against two walls"
+    ],
+    "args": ["object_index", "side", "max_dist"]
+  }
+]

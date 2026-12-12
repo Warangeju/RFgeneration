@@ -1,0 +1,191 @@
+{
+  "in_bounds": {
+    "category": "global",
+    "meaning": "Ensure every movable object stays inside the room boundary.",
+    "type": "hard geometric feasibility constraint",
+    "priority": "highest",
+    "relaxable": "no",
+    "note": "should be used in every optimization function"
+  },
+  "no_overlap": {
+    "category": "global",
+    "meaning": "Ensure no objects overlap in the room.",
+    "type": "hard geometric feasibility constraint",
+    "priority": "highest",
+    "relaxable": "no",
+    "note": "should be used in every optimization function"
+  },
+  "aligned": {
+    "category": "global",
+    "meaning": "Encourage objects to align with cardinal directions.",
+    "type": "weak geometric arrangement constraint",
+    "priority": "low",
+    "relaxable": "yes",
+    "note": "encourages regular layout but should not prevent necessary rotations"
+  },
+  "balanced": {
+    "category": "global",
+    "meaning": "Encourage a balanced overall room layout.",
+    "type": "aesthetic preference constraint",
+    "priority": "low",
+    "relaxable": "yes"
+  },
+  "ind_next_to_wall": {
+    "category": "individual",
+    "meaning": "Ensure the specified side of an object is next to a wall.",
+    "type": "functional layout anchor constraint",
+    "priority": "highest",
+    "relaxable": "sometimes"
+  },
+  "ind_near_wall": {
+    "category": "individual",
+    "meaning": "Ensure the specified side of an object is near a wall but not necessarily touching it.",
+    "type": "functional proximity constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes"
+  },
+  "ind_close_to_fixed_object": {
+    "category": "individual",
+    "meaning": "Ensure an object is close to a specified fixed object such as a window, door, or socket.",
+    "type": "functional proximity constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes"
+  },
+  "ind_away_from_fixed_object": {
+    "category": "individual",
+    "meaning": "Ensure an object stays away from a specified fixed object such as a window, door, or socket.",
+    "type": "functional separation constraint",
+    "priority": "high",
+    "relaxable": "sometimes"
+  },
+  "ind_accessible": {
+    "category": "individual",
+    "meaning": "Ensure required sides of an object have enough clearance for use and movement.",
+    "type": "functional usability constraint",
+    "priority": "high",
+    "relaxable": "no"
+  },
+  "ind_central": {
+    "category": "individual",
+    "meaning": "Encourage an object to be placed centrally in the room.",
+    "type": "arrangement constraint",
+    "priority": "medium",
+    "relaxable": "yes"
+  },
+  "ind_not_block_fixed_object": {
+    "category": "individual",
+    "meaning": "Ensure an object does not block a fixed object such as a window, door, or plug.",
+    "type": "functional obstruction-avoidance constraint",
+    "priority": "high",
+    "relaxable": "no"
+  },
+  "ind_under_window": {
+    "category": "individual",
+    "meaning": "Ensure an object is placed under a window.",
+    "type": "functional placement constraint",
+    "priority": "medium",
+    "relaxable": "sometimes",
+    "note": "do not combine with ind_not_block_fixed_object for the same window-object pair"
+  },
+  "ind_facing_into_room": {
+    "category": "individual",
+    "meaning": "Ensure an object faces toward the room interior.",
+    "type": "semantic orientation constraint",
+    "priority": "medium",
+    "relaxable": "yes"
+  },
+  "ind_in_region": {
+    "category": "individual",
+    "meaning": "Ensure an object is placed in a specified region.",
+    "type": "semantic region constraint",
+    "priority": "medium",
+    "relaxable": "sometimes",
+    "note": "should not be used with optimize_primary_objects"
+  },
+  "ind_not_against_wall": {
+    "category": "individual",
+    "meaning": "Ensure an object is not placed against a wall.",
+    "type": "functional spacing constraint",
+    "priority": "medium",
+    "relaxable": "sometimes"
+  },
+  "ind_in_corner": {
+    "category": "individual",
+    "meaning": "Ensure an object is placed in a corner, with its back closest to the corner.",
+    "type": "functional placement constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes"
+  },
+  "io_next_to": {
+    "category": "inter_object",
+    "meaning": "Ensure two objects are directly next to each other.",
+    "type": "functional relation constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes",
+    "note": "do not combine with io_surround"
+  },
+  "io_away_from": {
+    "category": "inter_object",
+    "meaning": "Ensure two objects stay a minimum distance apart.",
+    "type": "functional separation constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes"
+  },
+  "io_near": {
+    "category": "inter_object",
+    "meaning": "Ensure two objects stay within a specified distance.",
+    "type": "functional relation constraint",
+    "priority": "medium",
+    "relaxable": "yes"
+  },
+  "io_parallel": {
+    "category": "inter_object",
+    "meaning": "Encourage two objects to have parallel orientation.",
+    "type": "arrangement constraint",
+    "priority": "low_to_medium",
+    "relaxable": "yes"
+  },
+  "io_facing": {
+    "category": "inter_object",
+    "meaning": "Ensure one object faces another, optionally with mutual facing.",
+    "type": "functional interaction constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes"
+  },
+  "io_infront": {
+    "category": "inter_object",
+    "meaning": "Ensure one object is placed in front of another at a desired distance.",
+    "type": "functional arrangement constraint",
+    "priority": "medium",
+    "relaxable": "sometimes"
+  },
+  "io_perp": {
+    "category": "inter_object",
+    "meaning": "Encourage two objects to be arranged perpendicularly.",
+    "type": "arrangement constraint",
+    "priority": "low_to_medium",
+    "relaxable": "yes"
+  },
+  "io_surround": {
+    "category": "inter_object",
+    "meaning": "Ensure a set of objects surrounds a central object.",
+    "type": "functional group arrangement constraint",
+    "priority": "medium_to_high",
+    "relaxable": "sometimes",
+    "note": "do not combine with io_next_to"
+  },
+  "io_not_facing": {
+    "category": "inter_object",
+    "meaning": "Ensure one object does not face another.",
+    "type": "semantic avoidance constraint",
+    "priority": "low_to_medium",
+    "relaxable": "yes"
+  },
+  "io_between": {
+    "category": "inter_object",
+    "meaning": "Ensure one object is placed between two others.",
+    "type": "functional arrangement constraint",
+    "priority": "medium",
+    "relaxable": "sometimes"
+  }
+}

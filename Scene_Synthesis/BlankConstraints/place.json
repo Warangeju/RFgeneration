@@ -1,0 +1,155 @@
+{
+  "furniture_placement_rules": {
+    "bedroom": {
+      "double_bed": [
+        "The headboard must be aligned with and touching a solid wall.",
+        "The headboard must not be placed such that it obstructs the window.",
+        "Maintain a clear passage of at least 600mm on both sides of the bed."
+    
+      ],
+      "single_bed": [
+        "The headboard and one long side should be placed against walls (corner placement).",
+        "The headboard must not be placed such that it obstructs the window.",
+        "Maintain a clear passage of at least 600mm on the open long side."
+      ],
+      "nightstand": [
+        "The back must touch a wall .",
+        "The area within 600mm in front must be free of obstacles.",
+        "Place it against to the bed."
+      ],
+      "wardrobe": [
+        "The back must be placed against a wall.",
+        "Maintain a clear distance of at least 800mm in front for opening doors.",
+        "Do not block any windows."
+      ],
+      "dressing_table": [
+        "The back must be placed against a wall.",
+        "Maintain a clear distance of at least 800mm behind the table for chair movement.",
+        "Ideally placed within 1.0 meter of a window."
+      ]
+    },
+    "kitchen": {
+      "base_cabinets": [
+        "The back must be touching a wall.",
+        "For single-row layouts, maintain a clearance of at least 1.50 meters in front.",
+        "For double-row layouts, maintain a distance of at least 900mm between facing cabinets."
+      ],
+      "wall_cabinets": [
+        "Must be mounted on the wall above base cabinets.",
+        "Depth should be between 300mm and 400mm.",
+        "Bottom edge height relative to the floor should be between 1.40 meters and 1.60 meters."
+      ],
+      "kitchen_sink": [
+        "The back must be touching a wall.",
+        "Maintain a front clearance of at least 800mm.",
+        "Maintain a distance of at least 600mm between the sink and the stove."
+      ],
+      "stove": [
+        "The back must be touching a wall.",
+        "Maintain a front clearance of at least 1000mm.",
+        "Maintain a distance of more than 300mm from the refrigerator.",
+        "Do not place directly under a window."
+      ],
+      "refrigerator": [
+        "The back must be touching a wall.",
+        "The door swing area must be kept clear of obstacles."
+      ]
+    },
+    "dining_room": {
+  "dining_table": [
+    "Should be free-standing and not touching any walls.",
+    "Maintain a clearance of at least 900mm from the table edge to the nearest wall or object.",
+    "The center of the table should align with the ceiling light if one exists."
+  ],
+  "dining_chair": [
+    "Place each dining chair adjacent to one side of the dining table.",
+    "The front side of each dining chair should face the dining table.",
+    "Maintain a distance of 0.10 to 0.30 meters between the chair front and the table edge.",
+    "Maintain at least 0.60 meters of clearance behind each dining chair.",
+    "Dining chairs should not overlap with the dining table, walls, doors, windows, or other chairs.",
+    "If multiple dining chairs are present, distribute them around different sides of the dining table."
+  ],
+  "sideboard": [
+    "The back must be touching a wall.",
+    "Maintain a front clearance of at least 800mm.",
+    "Place within 2.0 meters of the dining table."
+  ]
+}
+    },
+    "bathroom": {
+      "washbasin": [
+        "The back must be touching a wall.",
+        "Height from the floor should be between 750mm and 850mm.",
+        "Maintain a distance of at least 550mm from the basin center to the side wall.",
+        "Maintain a front clearance of at least 800mm.",
+        "A mirror must exist on the wall above the basin."
+      ],
+      "toilet": [
+        "The back must be touching a wall.",
+        "Maintain a distance of at least 250mm from the toilet edge to the side wall.",
+        "Maintain a front clearance of at least 500mm."
+      ],
+      "bathtub": [
+        "At least two sides must be touching walls.",
+        "Height from the floor should be between 450mm and 600mm."
+      ],
+      "shower_stall": [
+        "Must be enclosed by walls or partitions.",
+        "Internal width and depth must be at least 800mm.",
+        "Door clear width must be at least 600mm."
+      ]
+    },
+    "living_room": {
+      "main_sofa": [
+        "The back must be touching a wall.",
+        "Maintain a front clearance of at least 600mm.",
+        "Must face the TV or the Coffee Table."
+      ],
+      "coffee_table": [
+        "Should be free-standing and not touching any walls.",
+        "Distance to the main sofa should be at least 600mm.",
+        "Orientation should align with the main sofa."
+      ],
+      "tv_unit": [
+        "The back must be touching a wall.",
+        "Maintain a front clearance of at least 1000mm.",
+        "Must face the main sofa."
+      ],
+      "armchair": [
+        "The front must be accessible.",
+        "Must face the coffee table."
+      ]
+    },
+    "home_office": {
+      "desk": [
+        "Either the front edge touches a wall OR the chair back touches a wall.",
+        "Maintain a clearance of at least 1000mm behind the desk for the chair.",
+        "Ideally placed perpendicular to the window (90-degree angle)."
+      ],
+      "bookshelf": [
+        "The back must be touching a wall.",
+        "Maintain a front clearance of at least 800mm.",
+        "Do not block any windows."
+      ]
+    },
+    "entrance": {
+      "shoe_cabinet": [
+        "The back must be touching a wall.",
+        "Maintain a front clearance of at least 900mm.",
+        "Place within 1.5 meters of the entrance door."
+      ],
+      "coat_rack": [
+        "The back must be touching a wall.",
+        "Keep clear of the door swing area."
+      ]
+    },
+    "global_constraints": {
+      "door_object": [
+        "Any furniture must be placed outside the door swing radius (distance greater than door width)."
+      ],
+      "window_object": [
+        "Tall furniture must not block the window glass.",
+        "Maintain a clearance of at least 600mm in front of the window."
+      ]
+    }
+  }

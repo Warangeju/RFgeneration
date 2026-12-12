@@ -1,0 +1,212 @@
+{
+  "bed": {
+    "single": {
+      "length_cm": { "min": 180, "max": 200 },
+      "width_cm":  { "min": 80,  "max": 100 },
+      "height_cm": { "min": 40,  "max": 55 }
+    },
+    "twin": {
+      "length_cm": { "min": 190, "max": 200 },
+      "width_cm":  { "min": 100, "max": 120 },
+      "height_cm": { "min": 40,  "max": 55 }
+    },
+    "double": {
+      "length_cm": { "min": 190, "max": 210 },
+      "width_cm":  { "min": 135, "max": 160 },
+      "height_cm": { "min": 40,  "max": 60 }
+    },
+    "queen": {
+      "length_cm": { "min": 200, "max": 210 },
+      "width_cm":  { "min": 150, "max": 180 },
+      "height_cm": { "min": 45,  "max": 60 }
+    },
+    "king": {
+      "length_cm": { "min": 200, "max": 220 },
+      "width_cm":  { "min": 180, "max": 200 },
+      "height_cm": { "min": 45,  "max": 65 }
+    },
+    "bunk_bed": {
+      "length_cm": { "min": 190, "max": 200 },
+      "width_cm":  { "min": 90,  "max": 110 },
+      "height_cm": { "min": 150, "max": 180 }
+    }
+  },
+
+  "seating": {
+    "chair": {
+      "length_cm": { "min": 40, "max": 55 },
+      "width_cm":  { "min": 40, "max": 55 },
+      "height_cm": { "min": 80, "max": 95 }
+    },
+    "armchair": {
+      "length_cm": { "min": 80, "max": 100 },
+      "width_cm":  { "min": 80, "max": 95 },
+      "height_cm": { "min": 85, "max": 100 }
+    },
+    "stool": {
+      "length_cm": { "min": 30, "max": 40 },
+      "width_cm":  { "min": 30, "max": 40 },
+      "height_cm": { "min": 45, "max": 65 }
+    },
+    "bench": {
+      "length_cm": { "min": 80, "max": 150 },
+      "width_cm":  { "min": 35, "max": 45 },
+      "height_cm": { "min": 40, "max": 45 }
+    },
+    "sofa_single": {
+      "length_cm": { "min": 80, "max": 100 },
+      "width_cm":  { "min": 80, "max": 95 },
+      "height_cm": { "min": 85, "max": 95 }
+    },
+    "sofa_double": {
+      "length_cm": { "min": 140, "max": 170 },
+      "width_cm":  { "min": 85,  "max": 95 },
+      "height_cm": { "min": 85,  "max": 95 }
+    },
+    "sofa_triple": {
+      "length_cm": { "min": 180, "max": 220 },
+      "width_cm":  { "min": 85,  "max": 100 },
+      "height_cm": { "min": 85,  "max": 100 }
+    },
+    "sectional_sofa": {
+      "length_cm": { "min": 220, "max": 320 },
+      "width_cm":  { "min": 160, "max": 220 },
+      "height_cm": { "min": 85,  "max": 100 }
+    }
+  },
+
+  "table": {
+    "coffee_table": {
+      "width_cm": { "min": 80, "max": 120 },
+      "length_cm":  { "min": 45, "max": 70 },
+      "height_cm": { "min": 35, "max": 45 }
+    },
+    "side_table": {
+      "width_cm": { "min": 40, "max": 55 },
+      "lenth_cm":  { "min": 40, "max": 55 },
+      "height_cm": { "min": 50, "max": 60 }
+    },
+    "dining_table_2": {
+      "width_cm": { "min": 80, "max": 100 },
+      "length_cm":  { "min": 70, "max": 80 },
+      "height_cm": { "min": 72, "max": 75 }
+    },
+    "dining_table_4": {
+      "width_cm": { "min": 120, "max": 150 },
+      "length_cm":  { "min": 75, "max": 90 },
+      "height_cm": { "min": 72, "max": 75 }
+    },
+    "dining_table_6": {
+      "width_cm": { "min": 160, "max": 220 },
+      "length_cm":  { "min": 80, "max": 100 },
+      "height_cm": { "min": 72, "max": 75 }
+    },
+    "desk": {
+      "width_cm": { "min": 80, "max": 160 },
+      "length_cm":  { "min": 50, "max": 80 },
+      "height_cm": { "min": 72, "max": 75 }
+    }
+  },
+
+  "storage": {
+    "wardrobe": {
+      "width_cm": { "min": 80, "max": 240 },
+      "length_cm":  { "min": 55, "max": 65 },
+      "height_cm": { "min": 200, "max": 240 }
+    },
+    "cabinet": {
+      "width_cm": { "min": 60, "max": 120 },
+      "length_cm":  { "min": 35, "max": 50 },
+      "height_cm": { "min": 80, "max": 120 }
+    },
+    "bookshelf": {
+      "width_cm": { "min": 60, "max": 120 },
+      "length_cm":  { "min": 25, "max": 35 },
+      "height_cm": { "min": 160, "max": 220 }
+    },
+    "drawer_chest": {
+      "width_cm": { "min": 60, "max": 120 },
+      "length_cm":  { "min": 40, "max": 50 },
+      "height_cm": { "min": 70, "max": 100 }
+    },
+    "shoe_cabinet": {
+      "width_cm": { "min": 60, "max": 120 },
+      "length_cm":  { "min": 25, "max": 35 },
+      "height_cm": { "min": 90, "max": 120 }
+    }
+  },
+
+  "kitchen_appliance": {
+    "refrigerator": {
+      "width_cm": { "min": 55, "max": 75 },
+      "length_cm":  { "min": 60, "max": 70 },
+      "height_cm": { "min": 160, "max": 190 }
+    },
+    "stove": {
+      "width_cm": { "min": 60, "max": 90 },
+      "length_cm":  { "min": 55, "max": 60 },
+      "height_cm": { "min": 80, "max": 85 }
+    },
+    "oven": {
+      "width_cm": { "min": 55, "max": 60 },
+      "length_cm":  { "min": 55, "max": 60 },
+      "height_cm": { "min": 55, "max": 60 }
+    },
+    "dishwasher": {
+      "width_cm": { "min": 45, "max": 60 },
+      "length_cm":  { "min": 55, "max": 60 },
+      "height_cm": { "min": 80, "max": 85 }
+    },
+    "microwave": {
+      "width_cm": { "min": 45, "max": 60 },
+      "length_cm":  { "min": 35, "max": 45 },
+      "height_cm": { "min": 25, "max": 35 }
+    }
+  },
+
+  "bathroom_fixture": {
+    "toilet": {
+      "width_cm": { "min": 35, "max": 40 },
+      "length_cm":  { "min": 65, "max": 75 },
+      "height_cm": { "min": 70, "max": 80 }
+    },
+    "washbasin": {
+      "width_cm": { "min": 45, "max": 80 },
+      "length_cm":  { "min": 40, "max": 55 },
+      "height_cm": { "min": 80, "max": 85 }
+    },
+    "bathtub": {
+      "width_cm": { "min": 150, "max": 180 },
+      "length_cm":  { "min": 70,  "max": 80 },
+      "height_cm": { "min": 55,  "max": 65 }
+    },
+    "shower_cabin": {
+      "width_cm": { "min": 80,  "max": 100 },
+      "length_cm":  { "min": 80,  "max": 100 },
+      "height_cm": { "min": 200, "max": 220 }
+    }
+  },
+
+  "accessory": {
+    "mirror": {
+      "width_cm": { "min": 40, "max": 80 },
+      "length_cm":  { "min": 2,  "max": 5 },
+      "height_cm": { "min": 60, "max": 180 }
+    },
+    "floor_lamp": {
+      "width_cm": { "min": 30, "max": 45 },
+      "length_cm":  { "min": 30, "max": 45 },
+      "height_cm": { "min": 150, "max": 180 }
+    },
+    "table_lamp": {
+      "width_cm": { "min": 20, "max": 30 },
+      "length_cm":  { "min": 20, "max": 30 },
+      "height_cm": { "min": 40, "max": 55 }
+    },
+    "rug": {
+      "width_cm": { "min": 140, "max": 300 },
+      "length_cm":  { "min": 140, "max": 200 },
+      "height_cm": { "min": 1,   "max": 2 }
+    }
+  }
+}
