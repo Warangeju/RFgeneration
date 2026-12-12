@@ -23,9 +23,9 @@ python -m ipykernel install --user --name RFgeneration --display-name RFgenerati
 
 The application directly depends on NumPy, SciPy, Matplotlib, Shapely,
 Requests, the OpenAI Python SDK and python-dotenv. IPykernel is included for
-`demo.ipynb`. `requirements.txt` is a complete lock containing both the eight
-direct dependencies and their transitive dependency closure. All 58 packages
-are pinned to versions verified with CPython 3.10.0 on Linux x86_64.
+`demo.ipynb`. All direct dependencies are pinned to versions verified with
+CPython 3.10.0; packages required internally by those libraries are resolved
+by pip.
 
 ## API configuration
 
