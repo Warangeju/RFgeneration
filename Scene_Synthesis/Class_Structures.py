@@ -64,7 +64,7 @@ def cost(positions, room, points, weights):
 
 class Object:
 
-    def __init__(self, name, width, length, region = None, index = None, position = (0, 0, 0), tertiary = False):
+    def __init__(self, name, width, length, height=0.0, region=None, index=None, position=(0, 0, 0), tertiary=False):
         """ Initialization of an object in a scene. 
             Inputs: 
             name: str, name of the object all lowercase
@@ -80,6 +80,9 @@ class Object:
         self.name = name
         self.width = width 
         self.length = length
+        self.height = height
+        self.z = 0.0
+        self.support_index = None
         self.index = index
         if region: 
             self.region = region
@@ -88,6 +91,12 @@ class Object:
         
         if tertiary: 
             self.tertiary = tertiary 
+
+    @property
+    def position_3d(self):
+        """Return the object center as x, y, z, and yaw."""
+        x, y, theta = self.position
+        return x, y, self.z, theta
 
     def TR(self):
         x, y, theta = self.position
@@ -156,10 +165,11 @@ class Region:
 
 class Room: 
 
-    def __init__(self, width, length, fixed_objects = []):
+    def __init__(self, width, length, height=2.7, fixed_objects=[]):
 
         self.width = width
         self.length = length
+        self.height = height
         self.fixed_objects = fixed_objects
         self.moving_objects = []
         self.fm_indices = []

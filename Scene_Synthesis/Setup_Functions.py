@@ -1,27 +1,31 @@
+import re
+
 import numpy as np
 from Class_Structures import Object, Room, Region
 
-def create_room(width, length):
+def create_room(width, length, height=2.7):
     """ A function that creates an empty room.
         Inputs:
         width: float, width of the room (meters)
         length: float, length of the room (meters)
+        height: float, height of the room (meters)
         Outputs:
         room: Room, an empty room with the specified dimensions
     """
 
-    new_room = Room(width, length)
+    new_room = Room(width, length, height)
     new_room.fixed_objects = []
 
     return new_room
 
-def create_fixed_object(room, name, width, length, wall, position = None):
+def create_fixed_object(room, name, width, length, height, wall, position=None):
     """ A function that creates an object.
         Inputs:
         room: Room for the object to be put in
         name: str, name of the object all lowercase. E.g. 'window'
         width: float, width of the object (m)
         length: float, length of the object (m)
+        height: float, height of the object (m)
         wall: wall for the object to be put on, one of 'north', 'east', 'south', 'west'
         position: float object (between 0 and 1) that determines where on the wall it is placed. E.g if wall is 'north', 
                   position might be 0.5, which means the object is at position (0.5*room.width, room.length).
@@ -74,7 +78,9 @@ def create_fixed_object(room, name, width, length, wall, position = None):
             y = width/2 + position*(room.length - width)
             theta = 3*np.pi/2
     
-    room.fixed_objects += [Object(name, width, length, position = (x, y, theta))]
+    obj = Object(name, width, length, height, position=(x, y, theta))
+    obj.z = height / 2
+    room.fixed_objects += [obj]
     return 
 
 
@@ -136,13 +142,14 @@ def _valid_object_dimensions(room, name, width, length, placement="floor"):
     return w, l
 
 
-def create_moving_object(room, name, width, length, region_name, index):
+def create_moving_object(room, name, width, length, height, region_name, index):
     """ A function that creates an object.
         Inputs:
         room: Room for the object to be put in
         name: str, name of the object all lowercase. E.g. 'window'
         width: float, width of the object (m)
         length: float, length of the object (m)
+        height: float, height of the object (m)
         region_name: str, name of the region where the object is to be placed
         index: int, index of the object in the room's object list
     """
@@ -151,7 +158,8 @@ def create_moving_object(room, name, width, length, region_name, index):
     region_index = room.find_region_index(region_name)
     if region_index == None: 
         print("Region not found.")
-        new_object = Object(name, width, length, position = (room.center[0], room.center[1], 0.0), index = index)
+        new_object = Object(name, width, length, height, position=(room.center[0], room.center[1], 0.0), index=index)
+        new_object.z = height / 2
         room.moving_objects += [new_object]
         return 
 
@@ -173,17 +181,20 @@ def create_moving_object(room, name, width, length, region_name, index):
     obj_x = np.random.uniform(0, room.width)
     obj_y = np.random.uniform(0, room.length)
 
-    room.moving_objects += [Object(name, width, length, region = region_name, index = index, position = (obj_x, obj_y, obj_theta))]
+    new_object = Object(name, width, length, height, region=region_name, index=index, position=(obj_x, obj_y, obj_theta))
+    new_object.z = height / 2
+    room.moving_objects += [new_object]
 
     return
 
-def create_tertiary_object(room, name, width, length, tertiary, index):
+def create_tertiary_object(room, name, width, length, height, tertiary, index):
     """ A function that creates and places a tertiary object 
         Inputs:
         room: Room for the object to be put in
         name: str, name of the object all lowercase. E.g. 'painting'
         width: float, width of the object (m)
         length: float, length of the object (m)
+        height: float, height of the object (m)
         index: int, index of the object in the room's tertiary object list
         tertiary: str, tertiary object type, one of "wall" (for objects that go on the wall e.g. painting),
                  "floor" (for objects that go on the floor e.g. rug), "ceiling" (for objects that go on the ceiling e.g. chandelier), 
@@ -192,10 +203,43 @@ def create_tertiary_object(room, name, width, length, tertiary, index):
     width, length = _valid_object_dimensions(room, name, width, length, tertiary)
     orientations = [0, np.pi/2, np.pi, 3*np.pi/2]
     position = (np.random.uniform(0, room.width), np.random.uniform(0, room.length), orientations[np.random.randint(0, 4)])
-    new_object = Object(name, width, length, position = position, index = index, tertiary = tertiary)
+    new_object = Object(name, width, length, height, position=position, index=index, tertiary=tertiary)
     room.tertiary_objects += [new_object]
 
     return
+
+
+def set_z(room, constraints):
+    """Set z from the surface supporting each object."""
+    for obj in room.fixed_objects + room.moving_objects:
+        obj.z = obj.height / 2
+
+    supports = {}
+    names = r"(?:on_top_central|on_top_corner|on_wall_near|ceiling_above)"
+    patterns = [
+        names + r"\(positions,\s*room,\s*(\d+),\s*(\d+)",
+        r"check_and_call\(\s*['\"]" + names + r"['\"]\s*,\s*positions,\s*room,\s*(\d+),\s*(\d+)",
+    ]
+    for pattern in patterns:
+        for tertiary_index, support_index in re.findall(pattern, constraints):
+            supports[int(tertiary_index)] = int(support_index)
+
+    for index, obj in enumerate(room.tertiary_objects):
+        support_index = supports.get(index)
+        obj.support_index = support_index
+        if obj.tertiary == "ceiling":
+            obj.z = room.height - obj.height / 2
+        elif obj.tertiary == "wall":
+            if support_index is None:
+                obj.z = room.height / 2
+            else:
+                support = room.moving_objects[support_index]
+                obj.z = min(room.height - obj.height / 2, support.height + obj.height / 2)
+        elif obj.tertiary == "table" and support_index is not None:
+            support = room.moving_objects[support_index]
+            obj.z = support.height + obj.height / 2
+        else:
+            obj.z = obj.height / 2
 
 def distance_point_from_line(p1, p2, p):
     """ Perpendicular distance of p from the line going from p1 to p2. 

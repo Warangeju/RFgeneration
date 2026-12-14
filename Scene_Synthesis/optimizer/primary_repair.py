@@ -1152,15 +1152,18 @@ def run_iterative_repair_with_log(
             joint_oor = float(no_overlap(joint_x, room))
             joint_hard = joint_oob + joint_oor
             geometry_tol = max(float(eps), 1e-5)
-            if polish_old_hard <= geometry_tol:
-                joint_accept = (
-                    joint_hard <= geometry_tol and joint_cost < polish_old_cost - eps
-                )
-            else:
-                joint_accept = (
-                    joint_hard < polish_old_hard - eps
-                    and joint_cost <= polish_old_cost + eps
-                )
+            old_rank = (
+                int(polish_old_oob > geometry_tol)
+                + int(polish_old_oor > geometry_tol),
+                0.0 if polish_old_hard <= geometry_tol else polish_old_hard,
+                polish_old_cost,
+            )
+            new_rank = (
+                int(joint_oob > geometry_tol) + int(joint_oor > geometry_tol),
+                0.0 if joint_hard <= geometry_tol else joint_hard,
+                joint_cost,
+            )
+            joint_accept = new_rank < old_rank
             log(
                 f"[JOINT POLISH] cost {polish_old_cost:.12f} -> {joint_cost:.12f}; "
                 f"oob {polish_old_oob:.12f} -> {joint_oob:.12f}; "

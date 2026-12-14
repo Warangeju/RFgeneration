@@ -17,13 +17,13 @@ from InterObject import *
 from Global import *
 from Metrics import *
 from Tertiary import *
-from optimizer.geometry_repair import metric_repair_room
 from optimizer.primary_planner import *
 from optimizer.primary_repair import *
 from optimizer.repair_replanner import *
 from optimizer.secondary_planner import *
 from optimizer.secondary_repair import *
 from optimizer.staged_planner import *
+from optimizer.solver import solve
 
 scene_dir = Path(__file__).resolve().parent
 os.chdir(scene_dir)
@@ -187,11 +187,11 @@ def call_openai(prompt):
 lang_prompt1 = (
     """ I am designing the layout for a """
     + scene_descriptor
-    + """. Give me the dimensions of the room, as well as the number of windows, 
+    + """. Give me the width, length, and height of the room, as well as the number of windows,
 doors,sockets. For each of these, tell me the dimensions in meters, which wall it should be on, as well as where on the wall it should 
 be (a value between 0 and 1 determining how far along the wall it should be). Here is an example for a room and window set up: 
-{Room: width = 5, length = 6}, {Object type: window, width = 1, length = 0.1, wall = south, position = 3}. The windows and doors should all 
-have length 0.1. Ensure that every object has dimensions, position, and wall. No other text please. Just the list with no commentary or explanation.
+{Room: width = 5, length = 6, height = 2.7}, {Object type: window, width = 1, length = 0.1, height = 1.2, wall = south, position = 0.3}. The windows and doors should all
+have length 0.1. Ensure that every object has width, length, height, position, and wall. No other text please. Just the list with no commentary or explanation.
 """
 )
 
@@ -208,9 +208,9 @@ as """
     + """. For every element in this list, """
     + str(objects)
     + """, translate it into a function call using the file attached.
-For example, given the room descriptor 'a small kitchen' as well as the list: {Room: width = 5, length = 6}, 
-{Object type: window, Number: 1, width = 1, length = 0.1, wall = south, position = 0.3}, the output would be:
-kitchen = create_room(5, 6), create_fixed_object(kitchen, 'window', 1, 0.1, 'south', position = 0.3).Door and window dimensions should be proportionate
+For example, given the room descriptor 'a small kitchen' as well as the list: {Room: width = 5, length = 6, height = 2.7},
+{Object type: window, Number: 1, width = 1, length = 0.1, height = 1.2, wall = south, position = 0.3}, the output would be:
+kitchen = create_room(5, 6, 2.7), create_fixed_object(kitchen, 'window', 1, 0.1, 1.2, 'south', position = 0.3).Door and window dimensions should be proportionate
 to the room size. Smaller rooms require smaller doors and windows. Return only the python script. 
 No other text. Please ensure the correct number of inputs are given for each function."""
 )
@@ -302,8 +302,8 @@ else:
     response2 = response2.replace(room_name, "local_context[room_name]")
 
 lang_prompt3 = f"""The room is described as {scene_descriptor}. The size of the room is {width} m x {length}m .
-Now for each one of the regions: {region_names}, select the most important object and provide its dimensions (width of back, length of side, NO height) in meters.
-ONLY one object per region. For example,Sleeping: Queen Bed - Width: 1.8m, Length: 2.1m.Include any objects that go on the walls (e.g., wall art), but exclude rugs/mats.
+Now for each one of the regions: {region_names}, select the most important object and provide its width, length, and height in meters.
+ONLY one object per region. For example, Sleeping: Queen Bed - Width: 1.8m, Length: 2.1m, Height: 0.6m. Include any objects that go on the walls (e.g., wall art), but exclude rugs/mats.
 Here is a reference list of furniture dimensions: {json.dumps(furniture_dimensions)}.
 NOTE: Use this list as a baseline, but STRICTLY ADAPT the specific dimensions to the room size:
 Do not strictly limit yourself to the reference list if the room requires a different size.
@@ -402,9 +402,8 @@ into the room (so make sure they are the most appropriate/necessary objects for 
 desk chair. Try not to give objects that are redundant, e.g. if there is a tv stand in the room, you don't need a media console.
 Objects should be things like furniture or plants or other objects that sit on the floor.
 For each one, make sure that they make sense to go into one of the regions, and tell me which region they should go into. There can be more than one of 
-each object kind (eg. multiple dining chairs or multiple nightstands) so make sure to specify how many of each object. Make sure to also give the dimensions of every object in meters (width of the back 
-of the object and length of the side of the object but NOT HEIGHT). Remove any objects that are not placed directly on the floor, e.g. table lamp,
-and remove any objects that are mounted on the wall (e.g. paintings). Don't include rugs. For example,region name: object name  - Width: 1.8m, Length: 2.1m.
+each object kind (eg. multiple dining chairs or multiple nightstands) so make sure to specify how many of each object. Give the width, length, and height of every object in meters. Remove any objects that are not placed directly on the floor, e.g. table lamp,
+and remove any objects that are mounted on the wall (e.g. paintings). Don't include rugs. For example, region name: object name - Width: 1.8m, Length: 2.1m, Height: 0.8m.
 Here is a reference list of furniture dimensions: {json.dumps(furniture_dimensions)}.
 NOTE: Use this list as a baseline, but STRICTLY ADAPT the specific dimensions to the room size.Only give objects that get placed onto the floor. Give no other text in the response. 
 Only the list of objects.
@@ -490,7 +489,7 @@ suggest any rugs or other decorations or objects (these are things that go on to
 For example, a tv to go on the tv unit, a painting above the bed, a table lamp on the nightstand, or a chandelier over the dining table, a 
 computer to go on the desk, etc. Don't give any furniture or objects that go on the floor (other than rugs).
 Everything should either go on the wall, on the ceiling, or on top of a piece of furniture. Don't include curtains.
-Tell me the dimensions of the objects (width and length not height - in meters). If it is a wall object, its length should be 0.1m. 
+Tell me the width, length, and height of every object in meters. If it is a wall object, its length should be 0.1m.
 Tell me how they should be placed (with respect to one object. e.g. painting should be placed near the dining table or lamp should 
 be placed on a nightstand). Don't give too many objects and don't include multi-object objects e.g. gallery walls or shelves. 
 Must include: "{tertiary_objects_input}".
@@ -893,13 +892,14 @@ The room name is: {room_name}. The room description is: {scene_descriptor}. The 
 Ensure that each objects index is unique and that the indices begin from 0. The object names should be simple and short. The objects should be given the correct tertiary type 
 (ceiling, floor, wall, or table). Wall objects should all have length 0.1m. Ensure that th parameters are set correctly. This is the function: """
     + """
-def create_tertiary_object(room, name, width, length, tertiary, index):
+def create_tertiary_object(room, name, width, length, height, tertiary, index):
         " A function that creates and places a tertiary object 
         Inputs:
         room: Room for the object to be put in
         name: str, name of the object all lowercase. E.g. 'painting'
         width: float, width of the object (m)
         length: float, length of the object (m)
+        height: float, height of the object (m)
         tertiary: str, tertiary object type, one of "wall" (for objects that go on the wall e.g. painting),
                  "floor" (for objects that go on the floor e.g. rug), "ceiling" (for objects that go on the ceiling e.g. chandelier), 
                  "table" (for objects that go on a table e.g. lamp). 
@@ -954,39 +954,21 @@ else:
 if not isinstance(response7, str):
     raise RuntimeError("response7 was not converted to tertiary function-call text")
 
-    if _dimension_lines:
-        response7 = "\n".join(_dimension_lines)
-        response7 = response7.replace(
-            "create_tertiary_object(room,", "create_tertiary_object(" + room_name + ","
-        )
-        response7 = response7.replace("(" + room_name, "(local_context[room_name]")
-
-    if re.search(
-        r"create_tertiary_object[^\n]*(?:None|null|unknown|N/A)", response7, flags=re.I
-    ):
-        raise ValueError(
-            "tertiary dimension completion still returned a non-numeric value: "
-            + response7
-        )
-
-tertiary_indices = [i for i in range(len(response7.split("\n")))]
-tertiary_objects = []
-lines = response7.split("\n")
-for line in lines:
-    if "'" in line:
-        tertiary_objects.append(line.split("'")[1])
-    else:
-        tertiary_objects.append(line.split('"')[1])
+if re.search(
+    r"create_tertiary_object[^\n]*(?:None|null|unknown|N/A)", response7, flags=re.I
+):
+    raise ValueError(
+        "tertiary dimension completion returned a non-numeric value: " + response7
+    )
 
 print(response7)
 
 tertiary_objects = []
-lines = response7.split("\n")
-for line in lines:
-    if '"' in line:
-        tertiary_objects.append(line.split('"')[1])
-    else:
-        tertiary_objects.append(line.split("'")[1])
+for line in response7.splitlines():
+    match = re.search(r"create_tertiary_object\([^,]+,\s*(['\"])(.*?)\1", line)
+    if match:
+        tertiary_objects.append(match.group(2))
+tertiary_indices = list(range(len(tertiary_objects)))
 print(tertiary_objects)
 
 
@@ -1103,31 +1085,21 @@ bounds = [
     for bound in ((0.0, room.width), (0.0, room.length), (-np.pi, np.pi))
 ]
 
-candidates = []
-for run_index in range(int(os.environ.get("RFGENERATION_PRIMARY_RUNS", "3"))):
-    result = differential_evolution(
-        lambda positions: wrapper_func(positions, room),
-        bounds=bounds,
-        strategy="best1bin",
-        maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
-        popsize=int(os.environ.get("RFGENERATION_DE_POPSIZE", "5")),
-        mutation=(0.5, 1.0),
-        recombination=0.7,
-        polish=False,
-        seed=11 + run_index,
-    )
-    rank = (
-        int(in_bounds(result.x, room) > 1e-6) + int(no_overlap(result.x, room) > 1e-6),
-        float(in_bounds(result.x, room) + no_overlap(result.x, room)),
-        float(result.fun),
-    )
-    candidates.append((rank, result))
-
-best_rank, best_result = min(candidates, key=lambda item: item[0])
+x_primary_start, best_rank = solve(
+    objective=wrapper_func,
+    room=room,
+    bounds=bounds,
+    in_bounds=in_bounds,
+    no_overlap=no_overlap,
+    runs=int(os.environ.get("RFGENERATION_PRIMARY_RUNS", "3")),
+    maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
+    popsize=int(os.environ.get("RFGENERATION_DE_POPSIZE", "5")),
+    seed=11,
+)
 x_primary, primary_repair_history, primary_repair_log, primary_repair_images = (
     run_iterative_repair_with_log(
         room=room,
-        x_init=best_result.x,
+        x_init=x_primary_start,
         primary_function=primary_function,
         global_context=global_context,
         local_context=local_context,
@@ -1151,6 +1123,7 @@ for object_index in range(len(room.fm_indices), len(room.moving_objects)):
     )
 
 local_context[room_name] = room
+room.draw(draw_regions=True)
 
 
 def reset_to_primary(room, count):
@@ -1177,32 +1150,23 @@ for region_index, region_name in enumerate(list_region_names):
         for _ in range(variable_count)
         for bound in ((0.0, room.width), (0.0, room.length), (-np.pi, np.pi))
     ]
-    candidates = []
-    for run_index in range(int(os.environ.get("RFGENERATION_SECONDARY_RUNS", "3"))):
-        result = differential_evolution(
-            lambda positions: float(objective(positions, room)),
-            bounds=bounds,
-            strategy="best1bin",
-            maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
-            popsize=int(os.environ.get("RFGENERATION_DE_POPSIZE", "5")),
-            mutation=(0.5, 1.0),
-            recombination=0.7,
-            polish=False,
-            seed=42 + region_index * 100 + run_index,
-        )
-        rank = (
-            int(in_bounds(result.x, room) > 1e-6)
-            + int(no_overlap(result.x, room) > 1e-6),
-            float(in_bounds(result.x, room) + no_overlap(result.x, room)),
-            float(result.fun),
-        )
-        candidates.append((rank, result))
-
-    _, best_result = min(candidates, key=lambda item: item[0])
+    x_secondary_start, _ = solve(
+        objective=lambda positions, current_room: float(
+            objective(positions, current_room)
+        ),
+        room=room,
+        bounds=bounds,
+        in_bounds=in_bounds,
+        no_overlap=no_overlap,
+        runs=int(os.environ.get("RFGENERATION_SECONDARY_RUNS", "3")),
+        maxiter=int(os.environ.get("RFGENERATION_DE_MAXITER", "35")),
+        popsize=int(os.environ.get("RFGENERATION_DE_POPSIZE", "5")),
+        seed=42 + region_index * 100,
+    )
     x_secondary, repair_history, repair_log, repair_images = (
         run_iterative_secondary_repair_with_log(
             room=room,
-            x_init=best_result.x,
+            x_init=x_secondary_start,
             secondary_function=secondary_functions[region_index],
             secondary_object_indices=object_indices,
             global_context=global_context,
@@ -1240,6 +1204,7 @@ for region_index, region_name in enumerate(list_region_names):
     room.fm_indices.extend(object_indices)
     local_context[room_name] = room
 
+room.draw(draw_regions=True)
 local_context[room_name] = room
 room.tertiary_objects = []
 exec(response7)
@@ -1279,24 +1244,14 @@ if tertiary_count:
         for index, obj in enumerate(room.tertiary_objects):
             obj.position = tuple(best_result.x[3 * index : 3 * index + 3])
 
-metric_environment = {
-    "scene_descriptor": scene_descriptor,
-    "OOR": OOR,
-    "OOB": OOB,
-    "pathway_cost": pathway_cost,
-    "FOR": FOR,
-}
-room, final_metrics = metric_repair_room(room, metric_environment, scene_descriptor)
-
-if final_metrics["OOR"] > 1e-6 or final_metrics["OOB"] > 1e-6:
-    raise RuntimeError(
-        f"Final layout is not geometrically valid: OOR={final_metrics['OOR']} OOB={final_metrics['OOB']}"
-    )
+set_z(room, response8)
 
 local_context[room_name] = room
-print(
-    f"Final layout | OOR={final_metrics['OOR']:.6f} | "
-    f"OOB={final_metrics['OOB']:.6f} | C_p={final_metrics['C_p']:.6f} | "
-    f"FOR={final_metrics['FOR']:.6f}"
-)
-room.draw()
+final_oob = float(in_bounds(np.array([]), room))
+final_oor = float(no_overlap(np.array([]), room))
+if final_oob > 1e-6 or final_oor > 1e-6:
+    raise RuntimeError(
+        f"Layout optimization did not satisfy the hard constraints: "
+        f"OOB={final_oob:.12f}, OOR={final_oor:.12f}"
+    )
+room.draw(draw_regions=True)
